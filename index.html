@@ -190,6 +190,64 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--info);outline-of
 .point{padding:10px 0;border-bottom:1px solid var(--bord)}
 .point:last-child{border-bottom:0}
 .point .haut{display:flex;align-items:center;gap:10px}
+/* Version 1.10 : check de prise de service */
+.ck-btns{display:flex;gap:6px;flex:none;margin-left:auto}
+.ck-btns button{min-width:84px;min-height:46px;border-radius:12px;border:2px solid var(--bord);background:var(--carte);color:var(--texte);font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:background .12s,color .12s}
+.ck-btns .ck-ok.on{background:var(--ok);border-color:var(--ok);color:#fff}.ck-btns .ck-nok.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.point.ck .nom{flex:1;min-width:0}.point.ck.invalide{outline:2px solid var(--bad);outline-offset:4px;border-radius:8px}
+@media (max-width:420px){.point.ck .haut{flex-wrap:wrap}.ck-btns{width:100%}.ck-btns button{flex:1}}
+.check-afaire{border:2px solid var(--bad);background:var(--bad-f);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.check-afaire>div{flex:1;min-width:220px}.check-afaire b{color:var(--bad);font-size:17px;display:flex;align-items:center;gap:6px}.check-afaire p{margin:6px 0 0}
+.check-ok{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+/* Version 1.10 : écran de disponibilité de la salle ERT (télévision, plein écran, thème sombre) */
+body.mode-tv{background:#0b1622}
+body.mode-tv .barre,body.mode-tv #nav,body.mode-tv #bas,body.mode-tv #voile,body.mode-tv .bandeau-install{display:none!important}
+body.mode-tv main{padding:14px 18px 18px!important;max-width:none!important}
+.tv{color:#e8f0f8;font-size:clamp(14px,1.05vw,20px)}
+.tv-tete{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.tv-tete h1{margin:0;font:800 clamp(20px,2vw,38px)/1.1 var(--f-titre);letter-spacing:.3px}
+.tv-tete h1 small{display:block;font-size:.5em;font-weight:600;color:#9fb4ca;margin-top:3px}
+.tv-heure{margin-left:auto;text-align:right}
+.tv-heure b{display:block;font:800 clamp(28px,3.2vw,60px)/1 var(--f-titre);font-variant-numeric:tabular-nums}
+.tv-heure span{color:#9fb4ca;font-size:.9em}
+.tv-boutons{display:flex;gap:8px}
+.tv-boutons button,.tv-boutons a{background:#17324d;color:#e8f0f8;border:1px solid #284a6b;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}
+.tv-etat{display:inline-flex;align-items:center;gap:6px;font-size:.85em;color:#9fb4ca}
+.tv-etat i{width:10px;height:10px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:tv-pouls 2s infinite}
+.tv-etat.hs i{background:#e74c3c;animation:none}
+@keyframes tv-pouls{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.tv-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.tv-kpi div{border-radius:14px;padding:10px 14px;background:#132536;border-left:8px solid #44546a}
+.tv-kpi b{display:block;font:800 clamp(30px,3.4vw,64px)/1 var(--f-titre)}
+.tv-kpi span{color:#c4d3e2;font-weight:700;text-transform:uppercase;font-size:.78em;letter-spacing:.5px}
+.tv-kpi .k-dispo{border-color:#1fa463}.tv-kpi .k-mission{border-color:#2f8fe0}.tv-kpi .k-reserve{border-color:#f0a020}.tv-kpi .k-indispo{border-color:#e5413a}.tv-kpi .k-check{border-color:#e5413a}
+.tv-kpi .k-check.zero{border-color:#1fa463}
+.tv-zone{margin:6px 0 4px;font-weight:800;color:#9fb4ca;text-transform:uppercase;letter-spacing:1px;font-size:.85em}
+.tv-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(250px,22vw,420px),1fr));gap:12px;margin-bottom:10px}
+.tv-amb{background:#132536;border-radius:16px;overflow:hidden;border:2px solid #1f3a55;display:flex;flex-direction:column}
+.tv-amb .bande{padding:8px 14px;font:800 1.15em/1.1 var(--f-titre);letter-spacing:.8px;color:#fff;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tv-amb.dispo .bande{background:#1fa463}.tv-amb.mission .bande{background:#2f8fe0}.tv-amb.reserve .bande{background:#d98a0b}
+.tv-amb.indispo .bande{background:#c9302c}.tv-amb.hors .bande{background:#44546a}
+.tv-amb.mission{border-color:#2f8fe0}.tv-amb.indispo{border-color:#c9302c}
+.tv-amb.mission .bande{animation:tv-mission 2.4s ease-in-out infinite}
+@keyframes tv-mission{50%{filter:brightness(1.25)}}
+.tv-amb .zone-tv{font-weight:700;font-size:.62em;line-height:1;letter-spacing:.5px;background:rgba(0,0,0,.25);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.tv-amb .corps{padding:10px 14px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tv-amb .code{font:800 1.9em/1 var(--f-titre)}
+.tv-amb .immat{color:#9fb4ca;font-weight:600}
+.tv-amb .ligne-tv{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.tv-amb .route{font-weight:800;font-size:1.05em}
+.tv-amb .doux{color:#9fb4ca}
+.tv-amb .pastilles{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.tv-amb .pastilles span{border-radius:999px;padding:3px 10px;font-size:.82em;font-weight:800;background:#1f3a55}
+.tv-amb .pastilles .ok{background:#174d35;color:#8ff0bf}.tv-amb .pastilles .bad{background:#5a1a17;color:#ffb3ae}.tv-amb .pastilles .warn{background:#5a3b0b;color:#ffd38a}
+.tv-defile{margin-top:8px;background:#5a1a17;border-radius:12px;overflow:hidden;white-space:nowrap}
+.tv-defile div{display:inline-block;padding:10px 0 10px 100%;animation:tv-texte linear infinite;font-weight:700}
+.tv-defile.calme{background:#174d35}
+@keyframes tv-texte{to{transform:translateX(-100%)}}
+@media (max-width:700px){.tv-kpi{grid-template-columns:repeat(2,1fr)}.tv-heure{margin-left:0;text-align:left}}
+@media (prefers-reduced-motion:reduce){.tv-amb.mission .bande,.tv-etat i{animation:none}.tv-defile div{animation:none;padding-left:14px;white-space:normal}}
+
 .point .nom{flex:1}
 .crit{display:inline-block;font-size:.7rem;font-weight:700;color:var(--bad);border:1px solid var(--bad);border-radius:6px;padding:0 5px;margin-left:6px;vertical-align:middle}
 .photos{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -525,7 +583,7 @@ body:not(.silencieux) .bas a.actif .ico-bas svg,body:not(.silencieux) .nav a.act
    Application web hors ligne : données sur l'appareil (IndexedDB) + Supabase.
    ============================================================================= */
 const CONFIG = {
-  VERSION: '1.9.1',
+  VERSION: '1.10.0',
   SUPABASE_URL: 'https://pgoesbhdbmnjscmvsflv.supabase.co',
   ANON: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnb2VzYmhkYm1uanNjbXZzZmx2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyNTgzOTMsImV4cCI6MjEwNDgzNDM5M30.5vZ_99CsSE5r-1j2bZhGvrO76tfmfNac-HbbOxNb1ig',
   OSRM: 'https://router.project-osrm.org',
@@ -604,7 +662,7 @@ const LIB = {
   typeSig: { anomalie: 'Anomalie', incident: 'Incident', accident: 'Accident' },
   typeEnt: { vidange: 'Vidange', revision: 'Révision', pneus: 'Pneus', freins: 'Freins', batterie: 'Batterie', reparation: 'Réparation', climatisation: 'Climatisation', autre: 'Autre' },
   typeDoc: { assurance: 'Assurance', visite_technique: 'Visite technique', extincteur: 'Extincteur', carte_grise: 'Carte grise', fiche_technique: 'Fiche technique', autorisation: 'Autorisation / agrément', autre: 'Autre document' },
-  typeCtrl: { prise: 'Prise de service', fin: 'Fin de service', autre: 'Contrôle ponctuel' },
+  typeCtrl: { prise: 'Prise de service', fin: 'Fin de service', autre: 'Contrôle ponctuel', check: 'Check de prise de service' },
   statutDecl: { disponible: ['Disponible', 'ok'], reserve: ['Disponible avec réserve', 'warn'], indisponible: ['Indisponible', 'bad'] },
   etat: { c: ['C', 'ok', 'Conforme'], nc: ['NC', 'bad', 'Non conforme'], na: ['NA', 'mute', 'Non applicable'] },
   alerteMission: { km_arrivee_inferieur: 'Kilométrage d’arrivée inférieur au départ', duree_nulle: 'Durée nulle ou négative', distance_elevee: 'Distance inhabituellement élevée', vitesse_elevee: 'Vitesse moyenne inhabituelle', ecart_carte: 'Écart important avec l’estimation de la carte' },
@@ -623,7 +681,7 @@ const boutonLangue = () => LANGUE === 'en'
   : '<button type="button" class="btn-langue" data-langue="en" data-notr title="Show the app in English" aria-label="Show the app in English">🌐 EN</button>';
 { const z = document.getElementById('zoneLangue'); if (z) z.innerHTML = boutonLangue(); }
 const chip = (paire, extra = '') => paire ? `<span class="chip ${paire[1]}">${esc(paire[0])}${extra}</span>` : '';
-const DEFAUT_SEUILS = { vitesse_estimation: 45, rappel_permis_jours: 60, distance_max: 1500, vitesse_max: 110, ecart_pct: 25, rappel_document_jours: 30, vidange_km: 5000, vidange_jours: 180, rappel_entretien_km: 500, rappel_entretien_jours: 15, session_heures: 12 };
+const DEFAUT_SEUILS = { vitesse_estimation: 45, rappel_permis_jours: 60, distance_max: 1500, vitesse_max: 110, ecart_pct: 25, rappel_document_jours: 30, vidange_km: 5000, vidange_jours: 180, rappel_entretien_km: 500, rappel_entretien_jours: 15, session_heures: 12, check_validite_h: 12 };
 
 /* ----------------------------------------------------------------- Stockage local (IndexedDB) */
 const IDB = (() => {
@@ -686,7 +744,7 @@ function espace() {
   try { return localStorage.getItem(CLE_ESPACE) === 'chauffeur' ? 'chauffeur' : 'coordinateur'; } catch { return 'coordinateur'; }
 }
 const NOM_ESPACE = { chauffeur: 'Espace chauffeur', coordinateur: 'Espace coordinateur ERT' };
-const ROUTES_CHAUFFEUR = ['accueil', 'missions', 'mission', 'mission-nouvelle', 'mission-cloture', 'kilometrage', 'controles', 'controle', 'controle-voir',
+const ROUTES_CHAUFFEUR = ['accueil', 'missions', 'mission', 'mission-nouvelle', 'mission-cloture', 'kilometrage', 'controles', 'controle', 'controle-voir', 'check',
   'signalements', 'signaler', 'signalement', 'ambulances', 'ambulance', 'alertes', 'moi', 'sync', 'compte'];
 const peut = {
   terrain: () => ['terrain', 'point_focal', 'superviseur', 'admin'].includes(role()),
@@ -870,6 +928,10 @@ function alertes(filtreAmb) {
   }
   for (const i of L('ambu_inspections')) if (ids.has(i.ambulance_id) && i.revue_statut === 'a_revoir')
     ajout('controle', 'haute', `Contrôle à revoir par le superviseur — ${amb(i.ambulance_id)?.code || ''}`, `${i.nb_nc || 0} NC${i.critique ? ' dont critique' : ''} · déclaré ${LIB.statutDecl[i.statut_declare]?.[0] || ''} · ${fmtDH(i.date_controle)}`, '#/controle-voir/' + i.id);
+  const lim7 = Date.now() - 7 * 86400000;
+  for (const m of L('ambu_missions')) if (ids.has(m.ambulance_id) && m.sans_check_motif && new Date(m.debut).getTime() >= lim7
+    && !parAmb('ambu_inspections', m.ambulance_id).some((i) => ['check', 'prise'].includes(i.type_controle) && new Date(i.date_controle) > new Date(m.debut)))
+    ajout('controle', 'haute', `Départ sans check — ${amb(m.ambulance_id)?.code || ''}`, `Urgence le ${fmtDH(m.debut)} : ${m.sans_check_motif}. Check à faire au retour.`, '#/mission/' + m.id);
   for (const a of ambs) {
     if (a.statut === 'immobilisee') ajout('statut', 'info', `${a.code} immobilisée`, a.notes || 'Voir la fiche ambulance', '#/ambulance/' + a.id);
     const docs = documentsCourants(a.id);
@@ -1321,7 +1383,7 @@ const MENU = [
   ['accueil', 'Tableau de bord', 'accueil'], ['alertes', 'Alertes', 'cloche'], ['missions', 'Missions', 'mission'], ['kilometrage', 'Relevés kilométriques', 'jauge'],
   ['ambulances', 'Ambulances', 'ambulance'], ['chauffeurs', 'Chauffeurs', 'equipe'], ['controles', 'Contrôles quotidiens', 'controle'],
   ['signalements', 'Anomalies & incidents', 'alerte'], ['entretien', 'Entretien & documents', 'entretien'],
-  ['carte', 'Carte & localités', 'carte'], ['rapports', 'Rapports et analyses', 'rapport'], ['reporting', 'Reporting hiérarchie', 'envoi'], ['sync', 'Synchronisation', 'sync'],
+  ['ecran-ert', 'Écran salle ERT', 'ambulance'], ['carte', 'Carte & localités', 'carte'], ['rapports', 'Rapports et analyses', 'rapport'], ['reporting', 'Reporting hiérarchie', 'envoi'], ['sync', 'Synchronisation', 'sync'],
 ];
 const estInstallee = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; } };
 const estIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1391,6 +1453,7 @@ async function router(silencieux = false) {
   // v1.9 : l'espace chauffeur n'ouvre que ses rubriques
   const vue = espace() === 'chauffeur' && !ROUTES_CHAUFFEUR.includes(nom) ? VUES.accueil : (VUES[nom] || VUES.accueil);
   if (!silencieux) { S.enForm = false; basculerMenu(false); }
+  document.body.classList.toggle('mode-tv', vue === VUES['ecran-ert'] && role() !== 'terrain');
   document.body.classList.toggle('silencieux', !!silencieux);
   const defil = silencieux ? window.scrollY : 0;
   dessinerNav(); majIndicateur();
@@ -1476,7 +1539,8 @@ VUES.accueil = () => {
       ${tuile(immo ? 'bad' : '', '#/ambulances?statut=immobilisee', immo, 'Immobilisées')}${tuile(attente ? 'warn' : '', '#/sync', attente, 'Saisies à synchroniser')}</div></details>
     ${peut.terrain() ? `<h2 class="titre-section">Actions rapides</h2><div class="actions-rapides">
       <a class="ar prim" href="#/mission-nouvelle"><span class="ico">${ic('mission')}</span>Démarrer une mission</a>
-      <a class="ar vert" href="#/controle"><span class="ico">${ic('controle')}</span>Contrôle de prise de service</a>
+      <a class="ar vert" href="#/check"><span class="ico">${ic('controle')}</span>Check de prise de service</a>
+      <a class="ar" href="#/controle"><span class="ico">${ic('controle')}</span>Fiche de contrôle complète</a>
       <a class="ar orange" href="#/signaler?type=anomalie"><span class="ico">${ic('alerte')}</span>Signaler une anomalie</a>
       <a class="ar rouge" href="#/signaler?type=incident"><span class="ico">${ic('alerte')}</span>Déclarer un incident / accident</a>
       <a class="ar" href="#/kilometrage"><span class="ico">${ic('jauge')}</span>Relevé kilométrique</a>
@@ -1498,12 +1562,14 @@ function accueilChauffeur() {
   let masque = false; try { masque = localStorage.getItem('ambu.install.masque') === '1'; } catch { /* rien */ }
   const bandeauInstall = !estInstallee() && !masque ? `<div class="bandeau-install"><span class="ico">${ic('installer', 22)}</span><div><b>Installez Ambu Track sur ce téléphone</b><br><span>Icône sur l’écran d’accueil, plein écran, fonctionne sans réseau.</span></div><button class="btn p petit" data-installer>Installer</button><button class="fermer" data-masquer aria-label="Masquer">✕</button></div>` : '';
   const html = bandeauInstall + entete(`Bonjour ${esc(S.profil.nom.split(' ')[0])} <span class="badge-espace chauffeur">Espace chauffeur</span>`, `${esc(LIB.role[role()])}${mesSites.length ? ' · ' + mesSites.map(nomSite).map(esc).join(', ') : ''} · ${lienSync()}`)
+    + carteCheck()
     + mienne.map((m) => `<div class="carte mission-cours"><div class="mc-haut"><b>Mission en cours · ${esc(amb(m.ambulance_id)?.code || '')}</b><span>${ilYa(m.debut).replace('il y a', 'depuis')}</span></div>
       <div class="mc-route"><span>${esc(nomLieu(m.depart_id))}</span><i></i><span>${esc(nomLieu(m.destination_id))}</span></div>
       <div class="mc-btns"><a class="btn" href="#/mission/${m.id}">${ic('plus', 16)} Événement</a><a class="btn p" href="#/mission-cloture/${m.id}">Clôturer la mission</a></div></div>`).join('')
     + `<h2 class="titre-section">Actions rapides</h2><div class="actions-rapides">
       <a class="ar prim" href="#/mission-nouvelle"><span class="ico">${ic('mission')}</span>Démarrer une mission</a>
-      <a class="ar vert" href="#/controle"><span class="ico">${ic('controle')}</span>Contrôle de prise de service</a>
+      <a class="ar vert" href="#/check"><span class="ico">${ic('controle')}</span>Check de prise de service</a>
+      <a class="ar" href="#/controle"><span class="ico">${ic('controle')}</span>Fiche de contrôle complète</a>
       <a class="ar" href="#/kilometrage"><span class="ico">${ic('jauge')}</span>Relevé kilométrique</a>
       <a class="ar orange" href="#/signaler?type=anomalie"><span class="ico">${ic('alerte')}</span>Signaler une anomalie</a>
       <a class="ar rouge" href="#/signaler?type=incident"><span class="ico">${ic('alerte')}</span>Déclarer un incident / accident</a>
@@ -1570,13 +1636,23 @@ VUES['mission-nouvelle'] = (arg, q) => {
       <div class="champ"><label class="lib">Motif</label><select name="motif">${options(listes().motifs_mission || [], '', 'Choisir…')}</select></div></div>
       <div class="champ"><label class="lib">Équipage</label><input name="equipage" maxlength="200" placeholder="Ex. : conducteur + infirmier"><div class="aide">Ne saisissez aucun nom de patient ni information médicale.</div></div>
       <div class="champ"><label class="lib">Notes</label><textarea name="notes" maxlength="1000"></textarea></div>
+      <div data-check></div>
       <div class="bandeau bad cache" data-blocage></div>
       <button class="btn p large" type="submit">${ic('mission', 18)} Démarrer la mission maintenant</button></form>`,
   init(el) {
-    const f = $('#fm', el); let estim = null;
+    const f = $('#fm', el); let estim = null; let urgence = false;
+    const majCheck = (a) => { const z = $('[data-check]', el); urgence = false;
+      if (!a) { z.innerHTML = ''; return; }
+      const c = checkValide(a.id);
+      if (c) { z.innerHTML = `<div class="bandeau ok">${ic('controle', 16)} Check de prise de service fait à ${fmtH(c.date_controle)} · ${esc(c.controleur_nom || nomUser(c.created_by))}${c.critique ? ' <b>(point critique signalé)</b>' : ''}</div>`; return; }
+      z.innerHTML = `<div class="bandeau bad" data-check-bloque><b>Check de prise de service obligatoire</b><br>Aucun check de ${esc(a.code)} depuis ${validiteCheckH()} h. Faites-le avant de partir (2 à 3 minutes).
+        <div class="barre-actions" style="margin-top:8px"><a class="btn p" href="#/check?amb=${a.id}&retour=mission">Faire le check maintenant</a><button type="button" class="btn danger" data-urgence>URGENCE : partir sans check</button></div>
+        <div class="champ cache" data-urg style="margin-top:10px"><label class="lib">Motif de l’urgence <span class="obl">*</span></label><textarea name="sans_check_motif" maxlength="500" placeholder="Ex. : évacuation d’un blessé, appel du coordinateur…"></textarea><div class="aide">Le départ sans check est enregistré et le coordinateur ERT est alerté. Faites le check dès le retour.</div></div></div>`;
+      $('[data-urgence]', z).onclick = () => { urgence = true; $('[data-urg]', z).classList.remove('cache'); $('textarea', z).focus(); };
+    };
     const majAmb = () => {
       const a = amb(f.ambulance_id.value); const info = $('[data-info-amb]', el), bl = $('[data-blocage]', el);
-      bl.className = 'bandeau bad cache'; info.textContent = '';
+      bl.className = 'bandeau bad cache'; info.textContent = ''; majCheck(a);
       if (!a) return;
       const k = kmCourant(a.id); f.km_depart.value = k.km || ''; $('[data-km-aide]', el).textContent = `Dernier kilométrage connu : ${nf(k.km)} km${k.quand ? ' (' + fmtDH(k.quand) + ')' : ''}`;
       info.innerHTML = `Site : ${esc(nomSite(a.site_id))} · ${LIB.statutAmb[a.statut][0]}`;
@@ -1614,6 +1690,9 @@ VUES['mission-nouvelle'] = (arg, q) => {
       if (v.km_depart === null || v.km_depart < 0) return erreurChamp(f, 'km_depart', 'Saisissez le kilométrage de départ');
       if (missionEnCours(a.id)) return toast('Une mission est déjà en cours pour cette ambulance', 'bad');
       if (a.statut === 'immobilisee') return toast('Ambulance immobilisée : démarrage interdit', 'bad');
+      const ck = checkValide(a.id); const motifUrg = (v.sans_check_motif || '').trim();
+      if (!ck && !urgence) { $('[data-check]', el).scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('Faites d’abord le check de prise de service (ou choisissez « Urgence »)', 'bad'); }
+      if (!ck && motifUrg.length < 5) return erreurChamp(f, 'sans_check_motif', 'Indiquez le motif de l’urgence (5 caractères minimum)');
       const apt = aptitudeConduite(conducteur(v.chauffeur_id), a);
       if (!apt.ok) return erreurChamp(f, 'chauffeur_id', apt.texte + '. Choisissez un autre chauffeur.');
       const k = kmCourant(a.id).km;
@@ -1621,7 +1700,8 @@ VUES['mission-nouvelle'] = (arg, q) => {
       if (!estim) estim = await estimerItineraire(v.depart_id, v.destination_id);
       const id = await enregistrer('ambu_missions', null, { ambulance_id: a.id, depart_id: v.depart_id, destination_id: v.destination_id, km_depart: v.km_depart,
         motif: v.motif || null, equipage: v.equipage || null, notes: v.notes || null, debut: new Date().toISOString(), statut: 'en_cours', conducteur_id: S.profil.id, chauffeur_id: v.chauffeur_id || null,
-        distance_carte: estim ? estim.km : null, distance_carte_source: estim ? estim.source : null, duree_carte_min: estim?.duree ?? null, journal: [], conditions: {} });
+        distance_carte: estim ? estim.km : null, distance_carte_source: estim ? estim.source : null, duree_carte_min: estim?.duree ?? null, journal: [], conditions: {},
+        check_id: ck ? ck.id : null, sans_check_motif: ck ? null : motifUrg });
       S.enForm = false; toast('Mission démarrée à ' + fmtH(new Date().toISOString()), 'ok'); location.hash = '#/mission/' + id;
     };
   } };
@@ -1636,6 +1716,7 @@ VUES.mission = (id) => {
   return { html: entete(`Mission ${esc(a?.code || '')}`, `${esc(nomLieu(m.depart_id))} → ${esc(nomLieu(m.destination_id))}`,
       (modif ? `<a class="btn p" href="#/mission-cloture/${m.id}">Clôturer la mission</a>` : '') + (m.statut === 'en_cours' && modif ? `<button class="btn danger" data-annuler>Annuler</button>` : ''), '#/missions')
     + `<div class="barre-actions" style="margin-bottom:12px">${chip(LIB.statutMission[m.statut])}${etatSync(m)}${(c?.alertes || []).length ? '<span class="chip warn">Écarts à vérifier</span>' : ''}</div>`
+    + (m.sans_check_motif ? `<div class="bandeau bad" style="margin-bottom:12px"><b>Départ sans check de prise de service (urgence)</b> — ${esc(m.sans_check_motif)}</div>` : '')
     + (c ? `<div class="carte"><h2>Résultats de la mission</h2><div class="calc">
         <div class="reel"><div class="v">${nf(c.distance, 0)} km</div><div class="l">Distance réelle déclarée au compteur</div></div>
         <div><div class="v">${fmtDuree(c.duree)}</div><div class="l">Durée totale de mission</div></div>
@@ -1909,7 +1990,7 @@ VUES.controle = (arg, q) => {
       <nav class="etapes-ctrl" aria-label="Étapes du contrôle">${['Véhicule', ...grilles.map((g) => g.groupe), 'Transmission'].map((n, i) => `<button type="button" data-aller="${i}" class="${i ? '' : 'on'}"><b>${i + 1}</b><span>${esc(n)}</span><em data-compte="${i}"></em></button>`).join('')}</nav>
       <div data-etape="0"><div class="carte"><div class="grille g2 r1">
         <div class="champ"><label class="lib">Ambulance <span class="obl">*</span></label><select name="ambulance_id">${options(ambs.map((a) => [a.id, `${a.code} · ${a.immatriculation}`]), choix, 'Choisir')}</select><div class="aide" data-prec></div></div>
-        <div class="champ"><label class="lib">Type de contrôle <span class="obl">*</span></label><div class="seg choix" data-champ="type_controle">${Object.entries(LIB.typeCtrl).map(([k, l]) => `<button type="button" data-v="${k}" class="${k === (heure >= 15 ? 'fin' : 'prise') ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+        <div class="champ"><label class="lib">Type de contrôle <span class="obl">*</span></label><div class="seg choix" data-champ="type_controle">${Object.entries(LIB.typeCtrl).filter(([k]) => k !== 'check').map(([k, l]) => `<button type="button" data-v="${k}" class="${k === (heure >= 15 ? 'fin' : 'prise') ? 'on' : ''}">${l}</button>`).join('')}</div></div>
         <div class="champ"><label class="lib">Kilométrage <span class="obl">*</span></label><input type="number" name="km" inputmode="numeric" min="0"></div>
         <div class="champ"><label class="lib">Carburant</label><select name="carburant">${options(lst.carburant || [], '', '—')}</select></div></div>
         <div class="aide">Date et heure enregistrées automatiquement · Contrôleur : ${esc(S.profil.nom)}</div></div></div>
@@ -2009,6 +2090,206 @@ VUES.controle = (arg, q) => {
       else toast('Contrôle enregistré', 'ok');
       location.hash = '#/controle-voir/' + id;
     };
+  } };
+};
+/* Version 1.10 : check rapide de prise de service (obligatoire avant de démarrer une mission, sauf urgence) */
+const DEFAUT_CHECK = [
+  { groupe: 'Véhicule', items: [
+    { code: 'chk_pneus', libelle: 'Pneus et roue de secours (état, gonflage)', critique: true },
+    { code: 'chk_feux', libelle: 'Phares, clignotants et feux stop', critique: true },
+    { code: 'chk_gyro', libelle: 'Gyrophares et sirène', critique: true },
+    { code: 'chk_freins', libelle: 'Freins et frein à main', critique: true },
+    { code: 'chk_voyants', libelle: 'Tableau de bord : aucun voyant d’alerte', critique: true },
+    { code: 'chk_visibilite', libelle: 'Pare-brise, essuie-glaces et rétroviseurs', critique: true },
+    { code: 'chk_niveaux', libelle: 'Niveaux (huile, eau) et aucune fuite' },
+    { code: 'chk_portes', libelle: 'Portes et ceintures de sécurité', critique: true },
+    { code: 'chk_proprete', libelle: 'Propreté cabine et cellule' }] },
+  { groupe: 'Matériel de secours', items: [
+    { code: 'chk_o2', libelle: 'Oxygène : bouteilles pleines et fixées', critique: true },
+    { code: 'chk_dae', libelle: 'Défibrillateur (DAE) chargé', critique: true },
+    { code: 'chk_brancard', libelle: 'Brancard et sangles', critique: true },
+    { code: 'chk_trousse', libelle: 'Trousse de secours complète' },
+    { code: 'chk_extincteur', libelle: 'Extincteur présent et valide', critique: true },
+    { code: 'chk_radio', libelle: 'Radio / téléphone de bord fonctionnel', critique: true }] },
+];
+const grilleCheck = () => { const g = P('check_rapide', null); return Array.isArray(g) && g.some((x) => x.items?.length) ? g : DEFAUT_CHECK; };
+const validiteCheckH = () => { const h = Number(seuils().check_validite_h); return h > 0 ? h : 12; };
+const recent = (i) => ['check', 'prise'].includes(i.type_controle) && new Date(i.date_controle).getTime() >= Date.now() - validiteCheckH() * 3600000;
+const plusRecent = (x, y) => new Date(y.date_controle) - new Date(x.date_controle);
+/* Check valable pour une ambulance : check rapide ou fiche complète de prise de service dans les dernières heures */
+const checkValide = (aid) => parAmb('ambu_inspections', aid).filter(recent).sort(plusRecent)[0] || null;
+/* Check fait par l'utilisateur connecté (même s'il attend encore la synchronisation) */
+function monCheck() {
+  const miens = new Set(S.out.filter((o) => o.table === 'ambu_inspections').map((o) => o.id));
+  return L('ambu_inspections').filter((i) => recent(i) && (i.created_by === S.profil.id || miens.has(i.id))).sort(plusRecent)[0] || null;
+}
+function carteCheck() {
+  if (!peut.terrain()) return '';
+  const c = monCheck();
+  if (c) return `<div class="bandeau ok check-ok">${ic('controle', 20)}<span><b>Check de prise de service fait</b> · ${fmtH(c.date_controle)} · ${esc(amb(c.ambulance_id)?.code || '')} · <span>${c.nb_nc ? `${c.nb_nc} point(s) pas OK` : 'tout est OK'}</span></span></div>`;
+  const n = grilleCheck().reduce((s, g) => s + g.items.length, 0);
+  return `<div class="carte check-afaire" data-check-afaire><div><b>${ic('alerte', 20)} Check de prise de service à faire</b><p>À faire au début de votre service, avant de partir : ${n} points, 2 à 3 minutes. Sans check, le démarrage d’une mission est bloqué (sauf urgence).</p></div><a class="btn p large" href="#/check">Faire le check maintenant</a></div>`;
+}
+VUES.check = (arg, q) => {
+  if (!peut.terrain()) return { html: entete('Check de prise de service') + '<div class="bandeau warn">Votre profil est en consultation seule.</div>' };
+  const grilles = grilleCheck(); const lst = listes(); const ambs = ambulancesVisibles().filter((a) => a.statut !== 'hors_service');
+  const choix = q.amb || (ambs.length === 1 ? ambs[0].id : '');
+  const total = grilles.reduce((s, g) => s + g.items.length, 0);
+  const retour = q.retour === 'mission';
+  return { form: true, html: entete('Check de prise de service', `${total} points · 2 à 3 minutes · touchez OK ou Pas OK pour chaque point`, '', retour ? '#/mission-nouvelle' : '#/accueil')
+    + `<form id="fck" novalidate>
+      <div class="carte"><div class="grille g2 r1">
+        <div class="champ"><label class="lib">Ambulance <span class="obl">*</span></label><select name="ambulance_id">${options(ambs.map((a) => [a.id, `${a.code} · ${a.immatriculation}`]), choix, 'Choisir')}</select><div class="aide" data-prec></div></div>
+        <div class="champ"><label class="lib">Kilométrage <span class="obl">*</span></label><input type="number" name="km" inputmode="numeric" min="0"></div></div>
+        <div class="champ"><label class="lib">Carburant <span class="obl">*</span></label><div class="seg choix" data-champ="carburant" style="flex-wrap:wrap">${(lst.carburant || []).map((c) => `<button type="button" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+        <div class="aide">Date et heure enregistrées automatiquement · ${esc(S.profil.nom)}</div></div>
+      ${grilles.map((g) => `<div class="carte"><h2>${esc(g.groupe)}</h2>${g.items.map((it) => `<div class="point ck" data-item="${esc(it.code)}"><div class="haut"><div class="nom">${esc(it.libelle)}${it.critique ? '<span class="crit">critique</span>' : ''}</div>
+        <div class="ck-btns"><button type="button" class="ck-ok" data-v="c">✔ OK</button><button type="button" class="ck-nok" data-v="nc">✖ Pas OK</button></div></div>
+        <div class="cache" data-obs style="margin-top:8px"><textarea data-o placeholder="Quel est le problème ? (obligatoire)" maxlength="500"></textarea><div style="margin-top:6px">${champPhotos('ck_' + it.code)}</div></div></div>`).join('')}</div>`).join('')}
+      <div class="bandeau bad cache" data-critique></div>
+      <div class="carte"><label class="case"><input type="checkbox" name="apte"> Je déclare être en état de conduire : reposé, sans alcool ni médicament qui gêne la conduite.</label>
+        <label class="case"><input type="checkbox" name="atteste"> J’atteste avoir fait ce check moi-même, sur le véhicule.</label></div>
+      <div class="colle"><div class="colle-ligne"><div style="flex:1;min-width:0"><div class="aide" data-prog>0 / ${total} points vérifiés</div><div class="progression"><i data-barre style="width:0"></i></div></div>
+        <button class="btn p" type="submit">Enregistrer le check</button></div></div>
+      </form>`,
+  init(el) {
+    const f = $('#fck', el); lierPhotos(el);
+    const total = $$('[data-item]', el).length;
+    const prog = () => {
+      const n = $$('[data-item] .ck-btns button.on', el).length;
+      $('[data-prog]', el).textContent = `${n} / ${total} points vérifiés`; $('[data-barre]', el).style.width = (total ? n / total * 100 : 0) + '%';
+      const crit = $$('[data-item]', el).filter((p) => $('.crit', p) && $('.ck-nok.on', p)).map((p) => $('.nom', p).firstChild.textContent);
+      const b = $('[data-critique]', el); b.classList.toggle('cache', !crit.length);
+      b.innerHTML = crit.length ? `<b>Point critique pas OK : ${esc(crit.join(', '))}.</b><br>Ne partez pas avec ce véhicule, sauf urgence vitale. Le véhicule sera déclaré indisponible et le coordinateur ERT alerté.` : '';
+    };
+    $$('.seg.choix', el).forEach((s) => $$('button', s).forEach((b) => b.onclick = () => { $$('button', s).forEach((x) => x.classList.toggle('on', x === b)); s.classList.remove('invalide'); }));
+    $$('[data-item]', el).forEach((p) => $$('.ck-btns button', p).forEach((b) => b.onclick = () => {
+      $$('.ck-btns button', p).forEach((x) => x.classList.toggle('on', x === b)); p.classList.remove('invalide');
+      $('[data-obs]', p).classList.toggle('cache', b.dataset.v !== 'nc'); prog();
+    }));
+    const majAmb = () => {
+      const a = amb(f.ambulance_id.value); const d = $('[data-prec]', el);
+      if (!a) { d.textContent = ''; return; }
+      f.km.value = kmCourant(a.id).km || '';
+      const c = checkValide(a.id);
+      d.textContent = c ? `Dernier check : ${fmtDH(c.date_controle)} · ${c.controleur_nom || nomUser(c.created_by)}` : `Aucun check de ce véhicule depuis ${validiteCheckH()} h`;
+    };
+    f.ambulance_id.onchange = majAmb; majAmb(); prog();
+    f.onsubmit = async (e) => {
+      e.preventDefault();
+      const v = lireForm(f); const a = amb(v.ambulance_id);
+      if (!a) return erreurChamp(f, 'ambulance_id', 'Choisissez l’ambulance');
+      if (v.km === null || v.km < 0) return erreurChamp(f, 'km', 'Saisissez le kilométrage');
+      const sc = $('[data-champ="carburant"]', el); const carb = $('button.on', sc)?.dataset.v || null;
+      if (!carb && $$('button', sc).length) { sc.classList.add('invalide'); sc.scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast('Indiquez le niveau de carburant', 'bad'); }
+      const items = [];
+      for (const g of grilleCheck()) for (const it of g.items) {
+        const p = $(`[data-item="${CSS.escape(it.code)}"]`, el); if (!p) continue;
+        const etat = $('.ck-btns button.on', p)?.dataset.v; const obs = $('[data-o]', p).value.trim();
+        if (!etat) { p.classList.add('invalide'); p.scrollIntoView({ block: 'center', behavior: 'smooth' }); return toast(`Point non vérifié : ${it.libelle}`, 'bad'); }
+        if (etat === 'nc' && !obs) { const t = $('[data-o]', p); t.classList.add('invalide'); t.focus(); return toast(`Décrivez le problème : ${it.libelle}`, 'bad'); }
+        items.push({ code: it.code, libelle: it.libelle, groupe: g.groupe, critique: !!it.critique, etat, observation: obs || null, cle: 'ck_' + it.code });
+      }
+      if (!v.apte) return toast('Cochez « en état de conduire ». Si vous ne l’êtes pas, ne prenez pas le volant et prévenez le coordinateur ERT.', 'bad');
+      if (!v.atteste) return toast('Cochez l’attestation du check', 'bad');
+      const k = kmCourant(a.id).km;
+      if (v.km < k && !(await confirmer(`Le kilométrage saisi (${nf(v.km)} km) est inférieur au dernier connu (${nf(k)} km). Confirmez-vous ce relevé ?`, { ok: 'Oui, le compteur indique bien cela' }))) return;
+      const id = uuid();
+      for (const it of items) { it.photos = await sauverPhotos(it.cle, a.id, 'inspection:' + id); delete it.cle; }
+      const nc = items.filter((i) => i.etat === 'nc'); const critiques = nc.filter((i) => i.critique);
+      await enregistrer('ambu_inspections', id, { ambulance_id: a.id, type_controle: 'check', date_controle: new Date().toISOString(), km: v.km, carburant: carb,
+        items, photos: [], anomalies_notees: [], statut_declare: critiques.length ? 'indisponible' : nc.length ? 'reserve' : 'disponible',
+        motif_indispo: critiques.length ? 'Check de prise de service : ' + critiques.map((i) => i.libelle).join(', ') : null, comparaison: 'aucun',
+        controleur_nom: S.profil.nom, commentaire: 'Chauffeur déclaré en état de conduire' }, { sansSync: true });
+      for (const it of nc) await enregistrer('ambu_signalements', null, { type: 'anomalie', ambulance_id: a.id, date_evt: new Date().toISOString(), categorie: /secours/i.test(it.groupe) ? 'Équipement médical' : 'Mécanique',
+        description: `Check de prise de service — ${it.libelle} : ${it.observation}`, priorite: it.critique ? 'haute' : 'moyenne', photos: it.photos, inspection_id: id, statut: 'nouveau' }, { sansSync: true });
+      planifierSync(100); S.enForm = false;
+      if (critiques.length) {
+        modale('Point critique signalé', `<div class="bandeau bad"><b>Le véhicule est déclaré indisponible.</b><br>Le coordinateur ERT est alerté dès la synchronisation. Ne partez pas avec ce véhicule, sauf urgence vitale, et appliquez la procédure Fortescue : l’application ne remplace pas le canal d’urgence.</div><a class="btn p large" href="#/controle-voir/${id}">Voir le check</a>`, (mc, fermer) => { $('a', mc).onclick = fermer; });
+        location.hash = '#/controle-voir/' + id; return;
+      }
+      toast(nc.length ? `Check enregistré · ${nc.length} point(s) pas OK signalé(s)` : 'Check enregistré · tout est OK', 'ok');
+      location.hash = retour ? '#/mission-nouvelle?amb=' + a.id : '#/accueil';
+    };
+  } };
+};
+/* Version 1.10 : écran de disponibilité en direct pour la salle ERT (à afficher sur une télévision).
+   Mise à jour automatique toutes les 30 secondes ; l'écran reste connecté tant qu'il est affiché. */
+const heureGabon = (d) => new Intl.DateTimeFormat('fr-FR', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(d);
+const dateGabon = (d) => new Intl.DateTimeFormat(LANGUE === 'en' ? 'en-GB' : 'fr-FR', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+function etatAmbulanceERT(a) {
+  const m = missionEnCours(a.id); const ck = checkValide(a.id);
+  const sigCrit = parAmb('ambu_signalements', a.id).filter((x) => ouvert(x) && (x.type === 'accident' || ['critique', 'haute'].includes(x.priorite)));
+  if (m) return { cls: 'mission', lib: 'EN MISSION', m, ck, sigCrit };
+  if (a.statut === 'immobilisee') return { cls: 'indispo', lib: 'IMMOBILISÉE', ck, sigCrit };
+  if (a.statut === 'maintenance') return { cls: 'indispo', lib: 'EN MAINTENANCE', ck, sigCrit };
+  if (a.statut === 'hors_service') return { cls: 'hors', lib: 'HORS SERVICE', ck, sigCrit };
+  if (ck && ck.statut_declare === 'indisponible') return { cls: 'indispo', lib: 'INDISPONIBLE (CHECK)', ck, sigCrit };
+  if (a.statut === 'reserve' || (ck && ck.statut_declare === 'reserve')) return { cls: 'reserve', lib: 'DISPONIBLE AVEC RÉSERVE', ck, sigCrit };
+  return { cls: 'dispo', lib: 'DISPONIBLE', ck, sigCrit };
+}
+function carteAmbulanceERT(a, zone) {
+  const e = etatAmbulanceERT(a); const m = e.m;
+  let corps = '';
+  if (m) {
+    const arr = m.duree_carte_min != null ? new Date(new Date(m.debut).getTime() + m.duree_carte_min * 60000) : null;
+    const ch = conducteur(m.chauffeur_id);
+    corps = `<div class="route">${esc(nomLieu(m.depart_id))} → ${esc(nomLieu(m.destination_id))}</div>
+      <div class="ligne-tv"><span>Partie à ${fmtH(m.debut)}</span><span class="doux">· depuis ${fmtDuree((Date.now() - new Date(m.debut)) / 60000)}</span></div>
+      ${arr ? `<div class="ligne-tv"><span>Arrivée estimée vers <b>${fmtH(arr.toISOString())}</b></span></div>` : ''}
+      ${ch ? `<div class="ligne-tv doux">Chauffeur : ${esc(nomCond(ch))}</div>` : ''}${m.motif ? `<div class="ligne-tv doux">${esc(m.motif)}</div>` : ''}`;
+  } else {
+    corps = `<div class="ligne-tv doux">${esc(a.modele || a.marque || '')}${a.modele || a.marque ? ' · ' : ''}${nf(kmCourant(a.id).km)} km</div>`
+      + (e.cls === 'indispo' && (a.notes || e.ck?.motif_indispo) ? `<div class="ligne-tv">${esc(e.ck?.statut_declare === 'indisponible' ? e.ck.motif_indispo : a.notes)}</div>` : '');
+  }
+  const p = [];
+  if (e.ck) p.push(`<span class="${e.ck.nb_nc ? 'warn' : 'ok'}">✔ Check ${fmtH(e.ck.date_controle)}${e.ck.nb_nc ? ` · ${e.ck.nb_nc} pas OK` : ''}</span>`);
+  else p.push('<span class="bad">⚠ Check à faire</span>');
+  if (m?.sans_check_motif) p.push('<span class="bad">Parti sans check</span>');
+  if (e.sigCrit.length) p.push(`<span class="bad">${e.sigCrit.length} anomalie(s) grave(s)</span>`);
+  return `<div class="tv-amb ${e.cls}" data-amb-ert="${a.id}"><div class="bande"><span>${e.lib}</span>${zone ? `<span class="zone-tv">${esc(zone)}</span>` : ''}</div><div class="corps">
+    <div class="ligne-tv"><span class="code">${esc(a.code)}</span><span class="immat">${esc(a.immatriculation)}</span></div>${corps}<div class="pastilles">${p.join('')}</div></div></div>`;
+}
+VUES['ecran-ert'] = () => {
+  if (role() === 'terrain') return { html: entete('Écran salle ERT') + '<div class="bandeau warn">Cet écran est réservé à l’espace coordinateur ERT.</div>' };
+  const ambs = ambulancesVisibles();
+  const etats = ambs.map((a) => ({ a, e: etatAmbulanceERT(a) }));
+  const n = (c) => etats.filter((x) => x.e.cls === c).length;
+  const sansCheck = etats.filter((x) => !x.e.ck && !['hors'].includes(x.e.cls)).length;
+  const groupes = parZone(ambs, (a) => a.site_id).map((z) => ({ nom: z.code === 'AUTRES' ? 'Autres sites' : z.nom, ambs: z.items }));
+  const urg = alertes().filter((x) => x.niveau === 'critique' || x.niveau === 'haute');
+  const defile = urg.length ? urg.map((x) => `<span class="it"><i>⚠</i> <span>${esc(x.titre)}</span>${x.detail ? ` — <span>${esc(x.detail)}</span>` : ''}</span>`).join('<i>&nbsp;&nbsp;&nbsp;•&nbsp;&nbsp;&nbsp;</i>') : '<span>Aucune alerte grave en cours</span>';
+  const longueur = urg.reduce((n, x) => n + x.titre.length + (x.detail || '').length + 9, 0);
+  const maintenant = new Date();
+  return { html: `<div class="tv" data-tv>
+    <div class="tv-tete"><div><h1>🚑 Salle ERT — Disponibilité des ambulances<small>Site minier de Belinga · mise à jour automatique toutes les 30 secondes</small></h1>
+      <span class="tv-etat ${navigator.onLine ? '' : 'hs'}" data-tv-etat><i></i><span>${navigator.onLine ? lienSync() : 'Hors ligne : dernières données connues'}</span></span></div>
+      <div class="tv-heure"><b data-horloge>${heureGabon(maintenant)}</b><span><span data-date>${esc(dateGabon(maintenant))}</span> · <span>heure du Gabon</span></span></div>
+      <div class="tv-boutons"><button type="button" data-plein>Plein écran</button><a href="#/accueil">Quitter</a></div></div>
+    <div class="tv-kpi">
+      <div class="k-dispo"><b>${n('dispo')}</b><span>Disponibles</span></div>
+      <div class="k-mission"><b>${n('mission')}</b><span>En mission</span></div>
+      <div class="k-reserve"><b>${n('reserve')}</b><span>Avec réserve</span></div>
+      <div class="k-indispo"><b>${n('indispo') + n('hors')}</b><span>Indisponibles</span></div>
+      <div class="k-check ${sansCheck ? '' : 'zero'}"><b>${sansCheck}</b><span>Check du jour à faire</span></div></div>
+    ${groupes.length ? `<div class="tv-grille">${groupes.map((g) => g.ambs.map((a) => carteAmbulanceERT(a, g.nom)).join('')).join('')}</div>`
+      : '<div class="tv-zone">Aucune ambulance enregistrée.</div>'}
+    <div class="tv-defile ${urg.length ? '' : 'calme'}"><div style="animation-duration:${Math.max(20, Math.round(longueur / 6))}s">${defile}</div></div>
+  </div>`,
+  init(el) {
+    clearInterval(window.__tvHorloge); clearInterval(window.__tvSync);
+    window.__tvHorloge = setInterval(() => {
+      if (!document.body.classList.contains('mode-tv')) return clearInterval(window.__tvHorloge);
+      const d = new Date(); const h = $('[data-horloge]', el); if (h) h.textContent = heureGabon(d);
+      const t = $('[data-tv-etat]', el); if (t) { t.classList.toggle('hs', !navigator.onLine); $('span', t).textContent = navigator.onLine ? lienSync() : 'Hors ligne : dernières données connues'; }
+    }, 1000);
+    // L'écran affiché compte comme une activité : la session ne se verrouille pas pendant l'affichage
+    window.__tvSync = setInterval(() => {
+      if (!document.body.classList.contains('mode-tv')) return clearInterval(window.__tvSync);
+      noterActivite(); if (navigator.onLine && !S.sync) synchroniser(); else rafraichirVue();
+    }, 30000);
+    noterActivite();
+    const b = $('[data-plein]', el); if (b) b.onclick = () => { const d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); };
   } };
 };
 VUES['controle-voir'] = (id) => {
@@ -2405,7 +2686,7 @@ VUES.rapports = (arg, q) => {
       ajout('Par site', R.parSite.map((x) => ({ Site: x.s.nom, Ambulances: x.n, Missions: x.missions, km: x.km, Contrôles: x.ctrl, Anomalies: x.anom, 'Incidents/accidents': x.inc, 'Coût FCFA': x.cout })));
       ajout('Missions', tabMissions.map((m) => ({ Démarrage: fmtDH(m.debut), Clôture: fmtDH(m.fin), Ambulance: amb(m.ambulance_id)?.code, Site: nomSite(m.site_id), Chauffeur: m.chauffeur_id ? nomCond(conducteur(m.chauffeur_id)) : '', 'Saisie par': nomUser(m.conducteur_id), Motif: m.motif || '', Départ: nomLieu(m.depart_id), Destination: nomLieu(m.destination_id), Statut: LIB.statutMission[m.statut][0],
         'Km départ': m.km_depart, 'Km arrivée': m.km_arrivee, 'Distance compteur (km)': m.distance_compteur, 'Durée (min)': m.duree_min, 'Vitesse moyenne arrêts inclus (km/h)': m.vitesse_moy, 'Distance carte estimée (km)': m.distance_carte, 'Écart (km)': m.ecart_km, 'Écart (%)': m.ecart_pct,
-        Route: m.conditions?.route || '', Météo: m.conditions?.meteo || '', Trafic: m.conditions?.trafic || '', Alertes: (m.alertes || []).map((x) => LIB.alerteMission[x]).join(', '), Dérogation: m.derogation || '' })));
+        Route: m.conditions?.route || '', Météo: m.conditions?.meteo || '', Trafic: m.conditions?.trafic || '', Alertes: (m.alertes || []).map((x) => LIB.alerteMission[x]).join(', '), Dérogation: m.derogation || '', 'Départ sans check': m.sans_check_motif || '' })));
       ajout('Contrôles', R.ctrl.map((i) => ({ Date: fmtDH(i.date_controle), Ambulance: amb(i.ambulance_id)?.code, Type: LIB.typeCtrl[i.type_controle], km: i.km, NC: i.nb_nc, Critique: i.critique ? 'Oui' : 'Non', 'Statut déclaré': LIB.statutDecl[i.statut_declare]?.[0], Contrôleur: i.controleur_nom, 'Points NC': (i.items || []).filter((x) => x.etat === 'nc').map((x) => `${x.libelle} : ${x.observation}`).join(' | ') })));
       ajout('Anomalies-incidents', [...new Set([...R.sigNouv, ...R.sigOuverts])].map((s) => ({ Date: fmtDH(s.date_evt), Type: LIB.typeSig[s.type], Ambulance: amb(s.ambulance_id)?.code, Catégorie: s.categorie, Priorité: LIB.priorite[s.priorite][0], Statut: LIB.statutSig[s.statut][0], Description: s.description, Responsable: s.responsable || '', Échéance: fmtJ(s.echeance), Actions: (s.suivi || []).map((x) => x.action).join(' | ') })));
       ajout('Entretiens', R.ents.map((e) => ({ Date: fmtJ(e.date_op), Ambulance: amb(e.ambulance_id)?.code, Type: LIB.typeEnt[e.type], km: e.km, Atelier: e.atelier || '', Description: e.description || '', Pièces: e.pieces || '', 'Coût FCFA': e.cout, 'Prochain km': e.prochain_km, 'Prochaine date': fmtJ(e.prochain_date) })));
@@ -2935,9 +3216,11 @@ VUES.admin = (arg, q) => {
     corps = `<form class="carte" data-seuils><h2>Seuils et rappels</h2><p class="aide">À confirmer à partir des procédures Fortescue et des recommandations du constructeur.</p><div class="grille g3">
       ${champS('distance_max', 'Distance max. par mission (km)')}${champS('vitesse_max', 'Vitesse moyenne max. (km/h)')}${champS('ecart_pct', 'Écart carte signalé au-delà de (%)')}
       ${champS('rappel_document_jours', 'Rappel documents (jours avant)')}${champS('vidange_km', 'Intervalle vidange (km)')}${champS('vidange_jours', 'Intervalle vidange (jours)')}
-      ${champS('rappel_entretien_km', 'Rappel entretien (km avant)')}${champS('rappel_entretien_jours', 'Rappel entretien (jours avant)')}${champS('session_heures', 'Expiration de session (heures d’inactivité)')}${champS('rappel_permis_jours', 'Rappel permis / aptitudes (jours avant)')}${champS('vitesse_estimation', 'Vitesse moyenne pour estimer les durées (km/h)')}</div><button class="btn p">Enregistrer les seuils</button></form>
+      ${champS('rappel_entretien_km', 'Rappel entretien (km avant)')}${champS('rappel_entretien_jours', 'Rappel entretien (jours avant)')}${champS('session_heures', 'Expiration de session (heures d’inactivité)')}${champS('check_validite_h', 'Validité du check de prise de service (heures)')}${champS('rappel_permis_jours', 'Rappel permis / aptitudes (jours avant)')}${champS('vitesse_estimation', 'Vitesse moyenne pour estimer les durées (km/h)')}</div><button class="btn p">Enregistrer les seuils</button></form>
       <form class="carte" data-listes><h2>Listes de choix</h2><p class="aide">Une valeur par ligne.</p><div class="grille g2 r1">${Object.entries({ motifs_mission: 'Motifs de mission', categories_anomalie: 'Catégories d’anomalie', natures_incident: 'Natures d’incident', etat_route: 'États de la route', meteo: 'Météo', trafic: 'Trafic', carburant: 'Niveaux de carburant', categories_permis: 'Catégories de permis', motifs_releve: 'Motifs de relevé kilométrique', equipements_defaut: 'Équipements par défaut (nouvelle ambulance)' }).map(([k, l]) => `<div class="champ"><label class="lib">${l}</label><textarea name="${k}" rows="5">${esc((lst[k] || []).join('\n'))}</textarea></div>`).join('')}</div><button class="btn p">Enregistrer les listes</button></form>
-      <form class="carte" data-grille><h2>Points de la fiche de contrôle</h2><p class="aide">Format : une ligne « ## Groupe » puis une ligne par point. Ajoutez « ! » en début de ligne pour un point critique. Ne changez pas l’ordre des points existants sans prévenir les équipes.</p>
+      <form class="carte" data-grille="check_rapide"><h2>Points du check de prise de service</h2><p class="aide">Check rapide fait par le chauffeur à chaque prise de service (OK / Pas OK). Même format : « ## Groupe », un point par ligne, « ! » pour un point critique.</p>
+        <textarea name="grille" rows="12" class="mono">${esc(grilleCheck().map((g) => '## ' + g.groupe + '\n' + g.items.map((i) => (i.critique ? '!' : '') + i.libelle).join('\n')).join('\n'))}</textarea><button class="btn p">Enregistrer le check de prise de service</button></form>
+      <form class="carte" data-grille="controle"><h2>Points de la fiche de contrôle</h2><p class="aide">Format : une ligne « ## Groupe » puis une ligne par point. Ajoutez « ! » en début de ligne pour un point critique. Ne changez pas l’ordre des points existants sans prévenir les équipes.</p>
         <textarea name="grille" rows="16" class="mono">${esc((P('controle', []) || []).map((g) => '## ' + g.groupe + '\n' + g.items.map((i) => (i.critique ? '!' : '') + i.libelle).join('\n')).join('\n'))}</textarea><button class="btn p">Enregistrer la fiche de contrôle</button></form>
       <form class="carte" data-cartev><h2>Version des données cartographiques</h2><div class="grille g2"><div class="champ"><label class="lib">Version</label><input name="version" value="${esc(P('carte', {})?.version || '')}"></div><div class="champ"><label class="lib">Date</label><input type="date" name="date" value="${esc(P('carte', {})?.date || '')}"></div></div><button class="btn p">Enregistrer</button></form>`;
   } else if (onglet === 'sheets') {
@@ -2969,12 +3252,12 @@ VUES.admin = (arg, q) => {
     const fs = $('[data-seuils]', el); if (fs) fs.onsubmit = async (e) => { e.preventDefault(); const v = lireForm(fs); for (const k in v) if (v[k] === null || v[k] < 0) return erreurChamp(fs, k, 'Valeur invalide');
       await sauverParam('seuils', { ...seuils(), ...v }); toast('Seuils enregistrés', 'ok'); };
     const fl = $('[data-listes]', el); if (fl) fl.onsubmit = async (e) => { e.preventDefault(); const v = lireForm(fl); const n = { ...listes() }; for (const k in v) n[k] = v[k].split('\n').map((x) => x.trim()).filter(Boolean); await sauverParam('listes', n); toast('Listes enregistrées', 'ok'); };
-    const fg = $('[data-grille]', el); if (fg) fg.onsubmit = async (e) => { e.preventDefault(); const anc = P('controle', []) || []; const codes = {}; anc.forEach((g) => g.items.forEach((i) => { codes[i.libelle] = i.code; }));
+    $$('[data-grille]', el).forEach((fg) => fg.onsubmit = async (e) => { e.preventDefault(); const cle = fg.dataset.grille; const anc = cle === 'check_rapide' ? grilleCheck() : (P('controle', []) || []); const codes = {}; anc.forEach((g) => g.items.forEach((i) => { codes[i.libelle] = i.code; }));
       const g2 = []; for (const ligne of fg.grille.value.split('\n').map((x) => x.trim()).filter(Boolean)) {
         if (ligne.startsWith('##')) g2.push({ groupe: ligne.replace(/^#+\s*/, ''), items: [] });
         else { if (!g2.length) g2.push({ groupe: 'Points de contrôle', items: [] }); const crit = ligne.startsWith('!'); const lib = ligne.replace(/^!\s*/, ''); g2[g2.length - 1].items.push({ code: codes[lib] || 'p_' + lib.normalize('NFD').replace(/[^a-zA-Z0-9]+/g, '_').toLowerCase().slice(0, 40), libelle: lib, ...(crit ? { critique: true } : {}) }); } }
       if (!g2.some((g) => g.items.length)) return toast('La fiche doit contenir au moins un point', 'bad');
-      await sauverParam('controle', g2); toast('Fiche de contrôle enregistrée', 'ok'); };
+      await sauverParam(cle, g2); toast(cle === 'check_rapide' ? 'Check de prise de service enregistré' : 'Fiche de contrôle enregistrée', 'ok'); });
     const fc = $('[data-cartev]', el); if (fc) fc.onsubmit = async (e) => { e.preventDefault(); const v = lireForm(fc); await sauverParam('carte', { ...(P('carte', {}) || {}), ...v }); toast('Enregistré', 'ok'); };
     const j = $('[data-journal]', el);
     if (j && navigator.onLine) {

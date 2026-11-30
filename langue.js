@@ -1376,6 +1376,75 @@
 "RCP et défibrillateur (BLS) : valable jusqu’au": "CPR and defibrillator (BLS): valid until",
 "Secourisme avancé (Advanced First Aid) : valable jusqu’au": "Advanced First Aid: valid until",
 "Secours aux traumatisés (PHTLS / trauma) : valable jusqu’au": "Trauma care (PHTLS): valid until",
+"Check de prise de service": "Start-of-shift check",
+"Fiche de contrôle complète": "Full inspection form",
+"Check de prise de service à faire": "Start-of-shift check to do",
+"Faire le check maintenant": "Do the check now",
+"Check de prise de service obligatoire": "Start-of-shift check required",
+"URGENCE : partir sans check": "EMERGENCY: leave without check",
+"Motif de l’urgence": "Reason for the emergency",
+"Ex. : évacuation d’un blessé, appel du coordinateur…": "E.g.: evacuation of an injured person, call from the coordinator…",
+"Le départ sans check est enregistré et le coordinateur ERT est alerté. Faites le check dès le retour.": "Leaving without a check is recorded and the ERT coordinator is alerted. Do the check as soon as you are back.",
+"Départ sans check de prise de service (urgence)": "Departure without start-of-shift check (emergency)",
+"Points du check de prise de service": "Start-of-shift check items",
+"Check rapide fait par le chauffeur à chaque prise de service (OK / Pas OK). Même format : « ## Groupe », un point par ligne, « ! » pour un point critique.": "Quick check done by the driver at each start of shift (OK / Not OK). Same format: “## Group”, one item per line, “!” for a critical item.",
+"Enregistrer le check de prise de service": "Save the start-of-shift check",
+"Check de prise de service enregistré": "Start-of-shift check saved",
+"Validité du check de prise de service (heures)": "Start-of-shift check validity (hours)",
+"Pneus et roue de secours (état, gonflage)": "Tyres and spare wheel (condition, pressure)",
+"Gyrophares et sirène": "Beacons and siren",
+"Freins et frein à main": "Brakes and handbrake",
+"Tableau de bord : aucun voyant d’alerte": "Dashboard: no warning light",
+"Pare-brise, essuie-glaces et rétroviseurs": "Windscreen, wipers and mirrors",
+"Niveaux (huile, eau) et aucune fuite": "Fluid levels (oil, water) and no leaks",
+"Portes et ceintures de sécurité": "Doors and seat belts",
+"Propreté cabine et cellule": "Cab and patient compartment cleanliness",
+"Matériel de secours": "Emergency equipment",
+"Oxygène : bouteilles pleines et fixées": "Oxygen: cylinders full and secured",
+"Défibrillateur (DAE) chargé": "Defibrillator (AED) charged",
+"Brancard et sangles": "Stretcher and straps",
+"Trousse de secours complète": "First aid kit complete",
+"Extincteur présent et valide": "Fire extinguisher present and valid",
+"Radio / téléphone de bord fonctionnel": "On-board radio / phone working",
+"✖ Pas OK": "✖ Not OK",
+"Je déclare être en état de conduire : reposé, sans alcool ni médicament qui gêne la conduite.": "I declare that I am fit to drive: rested, with no alcohol or medication that impairs driving.",
+"J’atteste avoir fait ce check moi-même, sur le véhicule.": "I certify that I carried out this check myself, on the vehicle.",
+"Enregistrer le check": "Save the check",
+"Quel est le problème ? (obligatoire)": "What is the problem? (required)",
+"Point critique signalé": "Critical item reported",
+"Le véhicule est déclaré indisponible.": "The vehicle is declared unavailable.",
+"Le coordinateur ERT est alerté dès la synchronisation. Ne partez pas avec ce véhicule, sauf urgence vitale, et appliquez la procédure Fortescue : l’application ne remplace pas le canal d’urgence.": "The ERT coordinator is alerted as soon as data is synchronised. Do not leave with this vehicle, except in a life-threatening emergency, and follow the Fortescue procedure: the app does not replace the emergency channel.",
+"Ne partez pas avec ce véhicule, sauf urgence vitale. Le véhicule sera déclaré indisponible et le coordinateur ERT alerté.": "Do not leave with this vehicle, except in a life-threatening emergency. The vehicle will be declared unavailable and the ERT coordinator alerted.",
+"Voir le check": "View the check",
+"Check enregistré · tout est OK": "Check saved · everything OK",
+"Indiquez le niveau de carburant": "Indicate the fuel level",
+"Cochez « en état de conduire ». Si vous ne l’êtes pas, ne prenez pas le volant et prévenez le coordinateur ERT.": "Tick “fit to drive”. If you are not, do not drive and inform the ERT coordinator.",
+"Cochez l’attestation du check": "Tick the check certification",
+"Faites d’abord le check de prise de service (ou choisissez « Urgence »)": "Do the start-of-shift check first (or choose “Emergency”)",
+"Indiquez le motif de l’urgence (5 caractères minimum)": "Enter the reason for the emergency (5 characters minimum)",
+"Check de prise de service fait": "Start-of-shift check done",
+"tout est OK": "everything OK",
+"(point critique signalé)": "(critical item reported)",
+"Écran salle ERT": "ERT room screen",
+"🚑 Salle ERT — Disponibilité des ambulances": "🚑 ERT room — Ambulance availability",
+"Site minier de Belinga · mise à jour automatique toutes les 30 secondes": "Belinga mine site · automatic update every 30 seconds",
+"heure du Gabon": "Gabon time",
+"Plein écran": "Full screen",
+"Avec réserve": "With reservation",
+"Check du jour à faire": "Today’s check to do",
+"⚠ Check à faire": "⚠ Check to do",
+"Parti sans check": "Left without check",
+"Hors ligne : dernières données connues": "Offline: last known data",
+"Aucune alerte grave en cours": "No serious alert at the moment",
+"Cet écran est réservé à l’espace coordinateur ERT.": "This screen is reserved for the ERT coordinator area.",
+"DISPONIBLE": "AVAILABLE",
+"EN MISSION": "ON MISSION",
+"IMMOBILISÉE": "IMMOBILISED",
+"EN MAINTENANCE": "UNDER MAINTENANCE",
+"HORS SERVICE": "OUT OF SERVICE",
+"INDISPONIBLE (CHECK)": "UNAVAILABLE (CHECK)",
+"DISPONIBLE AVEC RÉSERVE": "AVAILABLE WITH RESERVATION",
+"Arrivée estimée vers": "Estimated arrival around",
 "journalier": "daily",
 "hebdomadaire": "weekly",
 "mensuel": "monthly",
@@ -1516,7 +1585,17 @@
 "Premiers secours (First Aid) : valable jusqu'au": "First Aid: valid until",
 "RCP et défibrillateur (BLS) : valable jusqu'au": "CPR and defibrillator (BLS): valid until",
 "Secourisme avancé (Advanced First Aid) : valable jusqu'au": "Advanced First Aid: valid until",
-"Secours aux traumatisés (PHTLS / trauma) : valable jusqu'au": "Trauma care (PHTLS): valid until"
+"Secours aux traumatisés (PHTLS / trauma) : valable jusqu'au": "Trauma care (PHTLS): valid until",
+"Motif de l'urgence": "Reason for the emergency",
+"Ex. : évacuation d'un blessé, appel du coordinateur…": "E.g.: evacuation of an injured person, call from the coordinator…",
+"Tableau de bord : aucun voyant d'alerte": "Dashboard: no warning light",
+"J'atteste avoir fait ce check moi-même, sur le véhicule.": "I certify that I carried out this check myself, on the vehicle.",
+"Le coordinateur ERT est alerté dès la synchronisation. Ne partez pas avec ce véhicule, sauf urgence vitale, et appliquez la procédure Fortescue : l'application ne remplace pas le canal d'urgence.": "The ERT coordinator is alerted as soon as data is synchronised. Do not leave with this vehicle, except in a life-threatening emergency, and follow the Fortescue procedure: the app does not replace the emergency channel.",
+"Cochez « en état de conduire ». Si vous ne l'êtes pas, ne prenez pas le volant et prévenez le coordinateur ERT.": "Tick “fit to drive”. If you are not, do not drive and inform the ERT coordinator.",
+"Cochez l'attestation du check": "Tick the check certification",
+"Faites d'abord le check de prise de service (ou choisissez « Urgence »)": "Do the start-of-shift check first (or choose “Emergency”)",
+"Indiquez le motif de l'urgence (5 caractères minimum)": "Enter the reason for the emergency (5 characters minimum)",
+"Cet écran est réservé à l'espace coordinateur ERT.": "This screen is reserved for the ERT coordinator area."
 };
   var M = [
 [
@@ -2138,6 +2217,86 @@
 [
 "Secours aux traumatisés (PHTLS / trauma) — {0}",
 "Trauma care (PHTLS) — {0}"
+],
+[
+"{0} point(s) pas OK",
+"{0} item(s) not OK"
+],
+[
+"{0} points · 2 à 3 minutes · touchez OK ou Pas OK pour chaque point",
+"{0} items · 2 to 3 minutes · tap OK or Not OK for each item"
+],
+[
+"Aucun check de {0} depuis {1} h. Faites-le avant de partir (2 à 3 minutes).",
+"No check of {0} for {1} h. Do it before leaving (2 to 3 minutes)."
+],
+[
+"Aucun check de ce véhicule depuis {0} h",
+"No check of this vehicle for {0} h"
+],
+[
+"Date et heure enregistrées automatiquement · {0}",
+"Date and time recorded automatically · {0}"
+],
+[
+"{0} / {1} points vérifiés",
+"{0} / {1} items checked"
+],
+[
+"Dernier check : {0} · {1}",
+"Last check: {0} · {1}"
+],
+[
+"Point non vérifié : {0}",
+"Item not checked: {0}"
+],
+[
+"Décrivez le problème : {0}",
+"Describe the problem: {0}"
+],
+[
+"Point critique pas OK : {0}.",
+"Critical item not OK: {0}."
+],
+[
+"Check enregistré · {0} point(s) pas OK signalé(s)",
+"Check saved · {0} item(s) reported not OK"
+],
+[
+"Check de prise de service fait à {0} · {1}",
+"Start-of-shift check done at {0} · {1}"
+],
+[
+"À faire au début de votre service, avant de partir : {0} points, 2 à 3 minutes. Sans check, le démarrage d’une mission est bloqué (sauf urgence).",
+"To do at the start of your shift, before leaving: {0} items, 2 to 3 minutes. Without a check, starting a mission is blocked (except in an emergency)."
+],
+[
+"Départ sans check — {0}",
+"Departure without check — {0}"
+],
+[
+"Urgence le {0} : {1}. Check à faire au retour.",
+"Emergency on {0}: {1}. Check to be done on return."
+],
+[
+"{0} anomalie(s) grave(s)",
+"{0} serious issue(s)"
+],
+[
+"Partie à {0}",
+"Left at {0}"
+],
+[
+"· depuis {0}",
+"· for {0}"
+],
+[
+"Chauffeur : {0}",
+"Driver: {0}"
+],
+[
+"✔ Check {0} · {1} pas OK",
+"✔ Check {0} · {1} not OK"
 ],
 [
 "journée du {0}",
