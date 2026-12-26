@@ -583,7 +583,7 @@ body:not(.silencieux) .bas a.actif .ico-bas svg,body:not(.silencieux) .nav a.act
    Application web hors ligne : données sur l'appareil (IndexedDB) + Supabase.
    ============================================================================= */
 const CONFIG = {
-  VERSION: '1.10.0',
+  VERSION: '1.11.0',
   SUPABASE_URL: 'https://pgoesbhdbmnjscmvsflv.supabase.co',
   ANON: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnb2VzYmhkYm1uanNjbXZzZmx2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyNTgzOTMsImV4cCI6MjEwNDgzNDM5M30.5vZ_99CsSE5r-1j2bZhGvrO76tfmfNac-HbbOxNb1ig',
   OSRM: 'https://router.project-osrm.org',
@@ -627,6 +627,7 @@ const chargerScript = (() => { const cache = {}; return (src) => cache[src] || (
 const ICONES = {
   accueil: '<path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
   mission: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+  incendie: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   ambulance: '<path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.3a4 4 0 0 0-1.2-2.9L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M6 8v4M4 10h4"/>',
   controle: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
   alerte: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
@@ -758,6 +759,10 @@ const nomSite = (id) => G('ambu_sites', id)?.nom || '—';
 const amb = (id) => G('ambu_ambulances', id);
 const nomAmb = (id) => { const a = amb(id); return a ? `${a.code} · ${a.immatriculation}` : 'Ambulance inconnue'; };
 const ambulancesVisibles = () => L('ambu_ambulances').filter((a) => a.actif !== false).sort((a, b) => a.code.localeCompare(b.code, 'fr', { numeric: true }));
+/* Version 1.11 : véhicules d'intervention incendie, séparés des ambulances */
+const estIncendie = (a) => a?.categorie === 'incendie';
+const seulesAmbulances = () => ambulancesVisibles().filter((a) => !estIncendie(a));
+const vehiculesIncendie = () => ambulancesVisibles().filter(estIncendie);
 const ordreSite = (a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || a.nom.localeCompare(b.nom, 'fr');
 const sitesVisibles = () => L('ambu_sites').filter((s) => s.actif !== false).sort(ordreSite);
 const etatSync = (r) => r?._etat === 'attente' ? '<span class="chip info" title="En attente d’envoi">⇡ À envoyer</span>'
@@ -1504,7 +1509,7 @@ const lienSync = () => S.derniereSync ? `Données synchronisées ${ilYa(S.dernie
 /* ================================================================= TABLEAU DE BORD */
 VUES.accueil = () => {
   if (espace() === 'chauffeur') return accueilChauffeur();
-  const ambs = ambulancesVisibles(); const auj = aujourdhui();
+  const ambs = seulesAmbulances(); const feu = vehiculesIncendie(); const auj = aujourdhui();
   const enCours = L('ambu_missions').filter((m) => m.statut === 'en_cours');
   const mienne = enCours.filter((m) => m.conducteur_id === S.profil.id || m.created_by === S.profil.id);
   const dispo = ambs.filter((a) => ['disponible', 'reserve'].includes(a.statut) && !missionEnCours(a.id)).length;
@@ -1545,7 +1550,8 @@ VUES.accueil = () => {
       <a class="ar rouge" href="#/signaler?type=incident"><span class="ico">${ic('alerte')}</span>Déclarer un incident / accident</a>
       <a class="ar" href="#/kilometrage"><span class="ico">${ic('jauge')}</span>Relevé kilométrique</a>
       <a class="ar orange" href="#/alertes"><span class="ico">${ic('cloche')}</span>Alertes km et pièces du véhicule</a></div>` : ''}
-    <div class="carte"><div class="titre-ligne"><h2>Parc ambulances</h2>${peut.sup() ? `<a class="btn petit" href="#/ambulance-form">${ic('plus', 16)} Ajouter</a>` : ''}</div><div class="liste">${ambs.length ? ambs.map(ligneAmbulance).join('') : videAction('Aucune ambulance enregistrée pour vos sites.', peut.sup() ? ['#/ambulance-form', 'Ajouter la première ambulance'] : null)}</div></div>`;
+    <div class="carte"><div class="titre-ligne"><h2>Parc ambulances</h2>${peut.sup() ? `<a class="btn petit" href="#/ambulance-form">${ic('plus', 16)} Ajouter</a>` : ''}</div><div class="liste">${ambs.length ? ambs.map(ligneAmbulance).join('') : videAction('Aucune ambulance enregistrée pour vos sites.', peut.sup() ? ['#/ambulance-form', 'Ajouter la première ambulance'] : null)}</div></div>
+    ${feu.length ? `<div class="carte" data-parc-incendie><div class="titre-ligne"><h2>Véhicules d’intervention incendie</h2></div><div class="liste">${feu.map(ligneAmbulance).join('')}</div></div>` : ''}`;
   return { html, init(el) {
     const bi = $('[data-installer]', el); if (bi) bi.onclick = installerApp;
     const bm = $('[data-masquer]', el); if (bm) bm.onclick = () => { try { localStorage.setItem('ambu.install.masque', '1'); } catch { /* rien */ } bm.closest('.bandeau-install').remove(); };
@@ -1556,7 +1562,7 @@ function accueilChauffeur() {
   const enCours = L('ambu_missions').filter((m) => m.statut === 'en_cours');
   const mienne = enCours.filter((m) => m.conducteur_id === S.profil.id || m.created_by === S.profil.id);
   const mesSites = S.profil.sites || []; const moi = monConducteur();
-  const ambs = ambulancesVisibles().filter((a) => !mesSites.length || mesSites.includes(a.site_id) || (moi && a.site_id === moi.site_id));
+  const ambs = seulesAmbulances().filter((a) => !mesSites.length || mesSites.includes(a.site_id) || (moi && a.site_id === moi.site_id));
   const sl = seuils();
   const etat = (lib, date) => { const e = etatValidite(date, sl.rappel_permis_jours); return `<div class="ligne"><div class="corps"><div class="t">${lib}</div><div class="s">${esc(e.texte)}</div></div>${chip({ critique: ['Expiré', 'bad'], haute: ['Bientôt', 'warn'], ok: ['Valide', 'ok'], info: ['Non renseigné', 'mute'] }[e.niveau])}</div>`; };
   let masque = false; try { masque = localStorage.getItem('ambu.install.masque') === '1'; } catch { /* rien */ }
@@ -1591,7 +1597,7 @@ VUES.moi = () => {
 function ligneAmbulance(a) {
   const m = missionEnCours(a.id); const k = kmCourant(a.id);
   const nSig = parAmb('ambu_signalements', a.id).filter(ouvert).length;
-  return `<a class="ligne" href="#/ambulance/${a.id}"><span style="color:var(--prim)">${ic('ambulance', 26)}</span><div class="corps"><div class="t">${esc(a.code)} · ${esc(a.immatriculation)}</div>
+  return `<a class="ligne" href="#/ambulance/${a.id}"><span style="color:${estIncendie(a) ? 'var(--bad)' : 'var(--prim)'}">${ic(estIncendie(a) ? 'incendie' : 'ambulance', 26)}</span><div class="corps"><div class="t">${esc(a.code)} · ${esc(a.immatriculation)}</div>
     <div class="s">${esc(a.modele || a.marque || '')} · ${esc(nomSite(a.site_id))} · ${nf(k.km)} km</div>${miniVidange(a.id)}</div>
     <div class="droite">${m ? '<span class="chip info">En mission</span>' : chip(LIB.statutAmb[a.statut])}${nSig ? `<span class="chip warn">${nSig} ouvert${nSig > 1 ? 's' : ''}</span>` : ''}${etatSync(a)}</div></a>`;
 }
@@ -1622,7 +1628,7 @@ function ligneMission(m) {
     <div class="droite">${m.statut === 'cloturee' ? `<b>${nf(m.distance_compteur)} km</b>` : ''}${chip(LIB.statutMission[m.statut])}${(m.alertes || []).length ? '<span class="chip warn">À vérifier</span>' : ''}${etatSync(m)}</div></a>`;
 }
 VUES['mission-nouvelle'] = (arg, q) => {
-  const ambs = ambulancesVisibles().filter((a) => a.statut !== 'hors_service');
+  const ambs = seulesAmbulances().filter((a) => a.statut !== 'hors_service');
   if (!peut.terrain()) return { html: entete('Démarrer une mission') + '<div class="bandeau warn">Votre profil est en consultation seule.</div>' };
   const choix = q.amb || (ambs.length === 1 ? ambs[0].id : '');
   return { form: true, html: entete('Démarrer une mission', 'L’heure de démarrage est enregistrée automatiquement', '', '#/missions')
@@ -1828,11 +1834,13 @@ VUES.ambulances = (arg, q) => {
   let ambs = ambulancesVisibles(); const fs = q.site || '', fst = q.statut || '', fq = (q.q || '').toLowerCase();
   if (fs) ambs = ambs.filter((a) => a.site_id === fs); if (fst) ambs = ambs.filter((a) => a.statut === fst);
   if (fq) ambs = ambs.filter((a) => `${a.code} ${a.immatriculation} ${a.chassis || ''} ${a.modele || ''}`.toLowerCase().includes(fq));
-  return { html: entete('Ambulances', `${ambs.length} véhicule(s)`, peut.sup() ? `<a class="btn p" href="#/ambulance-form">${ic('plus', 18)} Ajouter</a>` : '')
+  const feu = ambs.filter(estIncendie); ambs = ambs.filter((a) => !estIncendie(a));
+  const blocFeu = feu.length ? `<h2 class="titre-zone" data-titre-incendie>${ic('incendie', 20)} Véhicules d’intervention incendie<span class="nb">${feu.length}</span></h2><div class="liste" data-liste-incendie>${feu.map(ligneAmbulanceModif).join('')}</div>` : '';
+  return { html: entete('Ambulances', `${ambs.length} ambulance(s)`, peut.sup() ? `<a class="btn p" href="#/ambulance-form">${ic('plus', 18)} Ajouter</a>` : '')
     + `<div class="filtres"><input type="search" data-f="q" placeholder="Code, immatriculation, châssis…" value="${esc(q.q || '')}"><select data-f="site">${options(sitesVisibles().map((s) => [s.id, s.nom]), fs, 'Tous les sites')}</select>
       <select data-f="statut">${options(Object.entries(LIB.statutAmb).map(([k, v]) => [k, v[0]]), fst, 'Tous les statuts')}</select></div>
     ${ambs.length ? parZone(ambs, (a) => a.site_id, !fs && !fst && !fq).map((z) => titreZone(z) + (z.items.length ? `<div class="liste" data-zone-liste="${z.code}">${z.items.map(ligneAmbulanceModif).join('')}</div>` : '<div class="zone-vide">Aucune ambulance dans cette zone.</div>')).join('')
-      : videAction('Aucune ambulance ne correspond.', peut.sup() ? ['#/ambulance-form', 'Ajouter une ambulance'] : null)}`,
+      : feu.length ? '' : videAction('Aucune ambulance ne correspond.', peut.sup() ? ['#/ambulance-form', 'Ajouter une ambulance'] : null)}${blocFeu}`,
   init(el) {
     const go = () => { const p = new URLSearchParams(); $$('[data-f]', el).forEach((x) => x.value && p.set(x.dataset.f, x.value)); location.hash = '#/ambulances?' + p; };
     $$('select[data-f]', el).forEach((s) => s.onchange = go); const qq = $('input[data-f]', el); qq.onchange = go;
@@ -1887,9 +1895,9 @@ VUES.ambulance = (id, q) => {
       ${peut.gestion() ? '<p class="aide">Le changement de statut est enregistré immédiatement et tracé.</p>' : ''}</div>`;
   }
   return { html: entete(`${esc(a.code)} · ${esc(a.immatriculation)}`, `${esc([a.marque, a.modele].filter(Boolean).join(' '))} · ${esc(nomSite(a.site_id))} · ${nf(k.km)} km`,
-      (peut.terrain() && !m && a.statut !== 'immobilisee' ? `<a class="btn p" href="#/mission-nouvelle?amb=${id}">Démarrer une mission</a>` : '') + (peut.terrain() ? `<a class="btn" href="#/kilometrage?amb=${id}">${ic('jauge', 16)} Relevé km</a><a class="btn" href="#/controle?amb=${id}">Contrôle</a><a class="btn" href="#/signaler?type=anomalie&amb=${id}">Signaler</a>` : '')
+      (peut.terrain() && !m && a.statut !== 'immobilisee' && !estIncendie(a) ? `<a class="btn p" href="#/mission-nouvelle?amb=${id}">Démarrer une mission</a>` : '') + (peut.terrain() ? `<a class="btn" href="#/kilometrage?amb=${id}">${ic('jauge', 16)} Relevé km</a>${estIncendie(a) ? '' : `<a class="btn" href="#/controle?amb=${id}">Contrôle</a>`}<a class="btn" href="#/signaler?type=anomalie&amb=${id}">Signaler</a>` : '')
       + (peut.gestion() ? `<button class="btn" data-statut>Changer le statut</button><a class="btn" href="#/ambulance-form/${id}">Modifier</a>` : '') + (peut.admin() ? `<button class="btn petit" data-audit="${id}">Historique des modifications</button>` : ''), '#/ambulances')
-    + `<div class="barre-actions" style="margin-bottom:10px">${m ? '<span class="chip info">En mission</span>' : ''}${chip(LIB.statutAmb[a.statut])}${etatSync(a)}</div>
+    + `<div class="barre-actions" style="margin-bottom:10px">${m ? '<span class="chip info">En mission</span>' : ''}${estIncendie(a) ? '<span class="chip warn">Véhicule d’intervention incendie</span>' : ''}${chip(LIB.statutAmb[a.statut])}${etatSync(a)}</div>
       <div class="onglets">${onglets.map(([o, l]) => `<a href="#/ambulance/${id}?onglet=${o}" class="${o === onglet ? 'actif' : ''}">${l}</a>`).join('')}</div>${corps}`,
   init(el) {
     lierAudit(el);
@@ -1921,6 +1929,7 @@ VUES['ambulance-form'] = (id) => {
       <div class="champ"><label class="lib">Immatriculation <span class="obl">*</span></label><input name="immatriculation" required maxlength="30" value="${esc(a?.immatriculation || '')}"></div>
       <div class="champ"><label class="lib">Numéro de châssis</label><input name="chassis" maxlength="40" class="mono" value="${esc(a?.chassis || '')}"></div>
       <div class="champ"><label class="lib">Site d’affectation <span class="obl">*</span></label><select name="site_id" ${a && !peut.sup() ? 'disabled' : ''}>${options(sitesVisibles().map((s) => [s.id, s.nom]), a?.site_id, 'Choisir')}</select></div>
+      <div class="champ"><label class="lib">Type de véhicule</label><select name="categorie">${options([['ambulance', 'Ambulance'], ['incendie', 'Véhicule d’intervention incendie']], a?.categorie || 'ambulance')}</select></div>
       <div class="champ"><label class="lib">Marque</label><input name="marque" value="${esc(a?.marque || 'Toyota')}"></div>
       <div class="champ"><label class="lib">Modèle</label><input name="modele" list="modeles" value="${esc(a?.modele || '')}"><datalist id="modeles">${modeles.map((x) => `<option value="${x}">`).join('')}</datalist></div>
       <div class="champ"><label class="lib">Année</label><input type="number" name="annee" min="1980" max="2100" value="${esc(a?.annee || '')}"></div>
@@ -1958,7 +1967,7 @@ VUES['ambulance-form'] = (id) => {
       if (!a && v.vidange_prochaine_km == null) return erreurChamp(f, 'vidange_prochaine_km', 'Indiquez le kilométrage de la prochaine vidange');
       if (v.vidange_prochaine_km != null && v.vidange_prochaine_km <= (a ? kmCourant(a.id).km : v.km_initial || 0) - seuils().vidange_km) return erreurChamp(f, 'vidange_prochaine_km', 'Ce kilométrage est déjà largement dépassé : vérifiez la valeur');
       const data = { code: v.code, immatriculation: v.immatriculation.toUpperCase(), chassis: v.chassis || null, marque: v.marque || 'Toyota', modele: v.modele || null, annee: v.annee, km_initial: v.km_initial || 0, vidange_prochaine_km: v.vidange_prochaine_km ?? null,
-        responsable: v.responsable || null, categorie_permis: v.categorie_permis || 'B', caracteristiques: v.caracteristiques || null, notes: v.notes || null, equipements: liste.filter((x) => x.nom.trim()) };
+        responsable: v.responsable || null, categorie_permis: v.categorie_permis || 'B', categorie: v.categorie === 'incendie' ? 'incendie' : 'ambulance', caracteristiques: v.caracteristiques || null, notes: v.notes || null, equipements: liste.filter((x) => x.nom.trim()) };
       if (v.site_id && (!a || peut.sup())) data.site_id = v.site_id;
       if (!a) data.statut = v.statut || 'disponible';
       const nid = await enregistrer('ambu_ambulances', id || null, data);
@@ -1982,7 +1991,7 @@ VUES.controles = (arg, q) => {
 VUES.controle = (arg, q) => {
   if (!peut.terrain()) return { html: entete('Contrôle') + '<div class="bandeau warn">Votre profil est en consultation seule.</div>' };
   const grilles = P('controle', []) || []; const vues = P('photos_controle', []) || []; const lst = listes();
-  const ambs = ambulancesVisibles(); const choix = q.amb || (ambs.length === 1 ? ambs[0].id : '');
+  const ambs = seulesAmbulances(); const choix = q.amb || (ambs.length === 1 ? ambs[0].id : '');
   const total = grilles.reduce((s, g) => s + g.items.length, 0);
   const heure = Number(partsGabon(new Date()).hour);
   return { form: true, html: entete('Fiche de contrôle et de transmission', 'Cocher C = conforme, NC = non conforme, NA = non applicable. Aucun résultat n’est présumé conforme.', '', '#/controles')
@@ -2132,7 +2141,7 @@ function carteCheck() {
 }
 VUES.check = (arg, q) => {
   if (!peut.terrain()) return { html: entete('Check de prise de service') + '<div class="bandeau warn">Votre profil est en consultation seule.</div>' };
-  const grilles = grilleCheck(); const lst = listes(); const ambs = ambulancesVisibles().filter((a) => a.statut !== 'hors_service');
+  const grilles = grilleCheck(); const lst = listes(); const ambs = seulesAmbulances().filter((a) => a.statut !== 'hors_service');
   const choix = q.amb || (ambs.length === 1 ? ambs[0].id : '');
   const total = grilles.reduce((s, g) => s + g.items.length, 0);
   const retour = q.retour === 'mission';
@@ -2252,7 +2261,7 @@ function carteAmbulanceERT(a, zone) {
 }
 VUES['ecran-ert'] = () => {
   if (role() === 'terrain') return { html: entete('Écran salle ERT') + '<div class="bandeau warn">Cet écran est réservé à l’espace coordinateur ERT.</div>' };
-  const ambs = ambulancesVisibles();
+  const ambs = seulesAmbulances();
   const etats = ambs.map((a) => ({ a, e: etatAmbulanceERT(a) }));
   const n = (c) => etats.filter((x) => x.e.cls === c).length;
   const sansCheck = etats.filter((x) => !x.e.ck && !['hors'].includes(x.e.cls)).length;
@@ -2613,7 +2622,7 @@ function periode(q) {
 }
 function calculRapport(q) {
   const p = periode(q); const dans = (iso) => { const j = jourDe(iso); return !!j && j >= p.du && j <= p.au; };
-  const ambs = ambulancesVisibles().filter((a) => (!q.site || a.site_id === q.site) && (!q.amb || a.id === q.amb)); const ids = new Set(ambs.map((a) => a.id));
+  const ambs = (q.amb ? ambulancesVisibles() : seulesAmbulances()).filter((a) => (!q.site || a.site_id === q.site) && (!q.amb || a.id === q.amb));   // un véhicule d'incendie n'entre dans un rapport que s'il est choisi const ids = new Set(ambs.map((a) => a.id));
   const missions = L('ambu_missions').filter((m) => ids.has(m.ambulance_id) && dans(m.debut) && (!q.statut || m.statut === q.statut));
   const clot = missions.filter((m) => m.statut === 'cloturee');
   const ctrl = L('ambu_inspections').filter((i) => ids.has(i.ambulance_id) && dans(i.date_controle));
@@ -3208,7 +3217,7 @@ VUES.admin = (arg, q) => {
       <div class="droite">${u.actif ? '<span class="chip ok">Actif</span>' : '<span class="chip mute">Désactivé</span>'}<div class="barre-actions"><button class="btn petit" data-eu="${u.id}">Modifier</button><button class="btn petit" data-mdp="${u.id}">Mot de passe</button></div></div></div>`).join('')}</div>
       <p class="aide">Les comptes sont individuels. Mot de passe provisoire à remettre en main propre ; changement obligatoire à la première connexion. Désactiver un compte révoque immédiatement ses accès aux données.</p>`;
   } else if (onglet === 'sites') {
-    corps = `<div class="barre-actions" style="margin-bottom:12px"><button class="btn p" data-ns>${ic('plus', 18)} Nouveau site</button></div><div class="liste">${L('ambu_sites').sort(ordreSite).map((s) => `<div class="ligne"><div class="corps"><div class="t">${esc(s.nom)}</div><div class="s">${esc(s.code || '')} · ${esc(s.province || '')} · ${ambulancesVisibles().filter((a) => a.site_id === s.id).length} ambulance(s)</div></div><div class="droite">${s.actif === false ? '<span class="chip mute">Inactif</span>' : ''}<button class="btn petit" data-es="${s.id}">Modifier</button></div></div>`).join('')}</div>
+    corps = `<div class="barre-actions" style="margin-bottom:12px"><button class="btn p" data-ns>${ic('plus', 18)} Nouveau site</button></div><div class="liste">${L('ambu_sites').sort(ordreSite).map((s) => `<div class="ligne"><div class="corps"><div class="t">${esc(s.nom)}</div><div class="s">${esc(s.code || '')} · ${esc(s.province || '')} · ${seulesAmbulances().filter((a) => a.site_id === s.id).length} ambulance(s)</div></div><div class="droite">${s.actif === false ? '<span class="chip mute">Inactif</span>' : ''}<button class="btn petit" data-es="${s.id}">Modifier</button></div></div>`).join('')}</div>
       <div class="carte" style="margin-top:14px"><h2>Importer des ambulances (CSV)</h2><p class="aide">Colonnes séparées par « ; » : code;immatriculation;chassis;marque;modele;annee;code_site;km_initial — première ligne = en-têtes.</p><input type="file" accept=".csv,text/csv" data-csv></div>`;
   } else if (onglet === 'parametres') {
     const s = seuils(); const lst = listes();
